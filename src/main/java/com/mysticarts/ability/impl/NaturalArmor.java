@@ -37,7 +37,7 @@ public final class NaturalArmor {
         instance.removeModifier(ARMOR_MODIFIER_ID);
         double bonus = getBonusArmor(level);
         if (bonus > 0.0) {
-            instance.addTransientModifier(new EntityAttributeModifier(
+            instance.addTemporaryModifier(new EntityAttributeModifier(
                 ARMOR_MODIFIER_ID,
                 bonus,
                 EntityAttributeModifier.Operation.ADD_VALUE
