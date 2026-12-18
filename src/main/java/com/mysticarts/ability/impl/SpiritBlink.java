@@ -4,6 +4,7 @@ import com.mysticarts.ability.AbilityRegistry;
 import com.mysticarts.ability.MonkAbility;
 import com.mysticarts.level.MonkAttachments;
 import com.mysticarts.level.MonkLevelManager;
+import com.mysticarts.level.MonkTrial;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -91,6 +92,7 @@ public final class SpiritBlink {
         player.teleport(world, targetX, targetY, targetZ, Collections.emptySet(), player.getYaw(), player.getPitch());
         player.fallDistance = 0.0f;
         player.setAttached(MonkAttachments.SPIRIT_BLINK_READY_TICK, now + getCooldownTicks(level));
+        MonkLevelManager.advanceTrial(player, MonkTrial.BLINK_USES, 1);
 
         world.spawnParticles(ParticleTypes.PORTAL, targetX, targetY + 1.0, targetZ, 20, 0.3, 0.5, 0.3, 0.08);
         world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.8f, 1.2f);

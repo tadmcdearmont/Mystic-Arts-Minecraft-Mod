@@ -1,14 +1,14 @@
 # Mystic Arts Mod
 
-A spiritual progression mod for Minecraft 1.21.1 (Fabric) that lets you train in the mystic arts and unlock supernatural abilities through meditation, bare-handed discipline, and combat.
+A spiritual progression mod for Minecraft 1.21.1 (Fabric) inspired by the classic Monk Mod. Start at Level 0 as a Human, punch 5 logs bare-handed to awaken your first monk level, and complete 20 Monk Trials to unlock all supernatural abilities.
 
 ## Features
 
-- 20 levels of monk progression (persisted across restarts and death)
+- Levels 0–20 monk progression (persisted across restarts and death)
+- 20 unique per-level Monk Trials (starting with punching 5 logs bare-handed for Level 1)
 - 10 abilities unlocked at key progression milestones
-- Meditation (sneak while standing still empty-handed), bare-handed mining, and hostile mob kills grant Qi
-- HUD overlay displaying monk rank, Qi progress bar, and Spirit Blink cooldown
-- `/mystic status`, `/mystic setlevel <player> <1-20>`, and `/mystic addqi <player> <amount>` commands
+- HUD overlay displaying monk rank, active trial progress bar, and Spirit Blink cooldown
+- `/mystic status`, `/mystic setlevel <player> <0-20>`, and `/mystic completetrial <player>` commands
 
 ## Abilities
 

@@ -1,5 +1,7 @@
 package com.mysticarts.ability.impl;
 
+import com.mysticarts.level.MonkLevelManager;
+import com.mysticarts.level.MonkTrial;
 import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.entity.projectile.SpectralArrowEntity;
@@ -42,6 +44,8 @@ public final class ArrowCatcher {
                 player.dropItem(caught, false);
             }
             projectile.discard();
+            MonkLevelManager.advanceTrial(player, MonkTrial.CATCH_ARROWS, 1);
+            MonkLevelManager.advanceTrial(player, MonkTrial.CATCH_MORE_ARROWS, 1);
             world.playSound(
                 null,
                 player.getBlockPos(),

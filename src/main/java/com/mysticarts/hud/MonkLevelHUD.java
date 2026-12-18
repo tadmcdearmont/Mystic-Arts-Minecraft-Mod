@@ -4,18 +4,21 @@ import com.mysticarts.ability.AbilityRegistry;
 import com.mysticarts.ability.MonkAbility;
 import com.mysticarts.level.MonkAttachments;
 import com.mysticarts.level.MonkLevelManager;
+import com.mysticarts.level.MonkTrial;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 
+import java.util.Optional;
+
 /**
- * Renders the monk level, Qi progress bar, and Spirit Blink cooldown on the HUD.
+ * Renders the monk level, active Monk Trial progress bar, and Spirit Blink cooldown on the HUD.
  */
 public final class MonkLevelHUD {
     private static final int PADDING = 8;
-    private static final int BAR_WIDTH = 110;
+    private static final int BAR_WIDTH = 120;
     private static final int BAR_HEIGHT = 4;
 
     private MonkLevelHUD() {
@@ -29,15 +32,27 @@ public final class MonkLevelHUD {
         }
 
         int level = MonkLevelManager.getLevel(player);
-        int qi = MonkLevelManager.getQi(player);
-        int required = MonkLevelManager.getQiRequiredForNextLevel(level);
+        int progress = MonkLevelManager.getTrialProgress(player);
+        Optional<MonkTrial> currentTrial = MonkLevelManager.getCurrentTrial(player);
         String rankTitle = MonkLevelManager.getRankTitle(level);
 
         Text levelText = Text.translatable("mystic_arts_mod.hud.level", level, rankTitle);
-        int textWidth = Math.max(BAR_WIDTH, client.textRenderer.getWidth(levelText));
+        Text trialText = currentTrial
+            .map(trial -> Text.translatable(
+                "mystic_arts_mod.hud.trial",
+                trial.getShortLabel(),
+                Math.min(progress, trial.getTarget()),
+                trial.getTarget()
+            ))
+            .orElseGet(() -> Text.literal("Max Enlightenment"));
+
+        int textWidth = Math.max(
+            BAR_WIDTH,
+            Math.max(client.textRenderer.getWidth(levelText), client.textRenderer.getWidth(trialText))
+        );
 
         int boxWidth = textWidth + 10;
-        int boxHeight = level >= MonkLevelManager.MAX_LEVEL ? 22 : 30;
+        int boxHeight = currentTrial.isPresent() ? 30 : 22;
         if (AbilityRegistry.hasAbility(level, MonkAbility.SPIRIT_BLINK)) {
             boxHeight += 11;
         }
@@ -46,19 +61,19 @@ public final class MonkLevelHUD {
         drawContext.drawTextWithShadow(client.textRenderer, levelText, PADDING, PADDING, 0xFFFFD700);
 
         int y = PADDING + 11;
-        if (level < MonkLevelManager.MAX_LEVEL && required > 0) {
-            float progress = Math.min(1.0f, (float) qi / (float) required);
-            int filledWidth = Math.round(BAR_WIDTH * progress);
+        if (currentTrial.isPresent()) {
+            MonkTrial trial = currentTrial.get();
+            float ratio = Math.min(1.0f, (float) progress / (float) trial.getTarget());
+            int filledWidth = Math.round(BAR_WIDTH * ratio);
 
             drawContext.fill(PADDING, y, PADDING + BAR_WIDTH, y + BAR_HEIGHT, 0xFF333333);
             if (filledWidth > 0) {
                 drawContext.fill(PADDING, y, PADDING + filledWidth, y + BAR_HEIGHT, 0xFF55FFAA);
             }
-            Text qiText = Text.translatable("mystic_arts_mod.hud.xp", qi, required);
-            drawContext.drawTextWithShadow(client.textRenderer, qiText, PADDING, y + 6, 0xFFE0E0E0);
+            drawContext.drawTextWithShadow(client.textRenderer, trialText, PADDING, y + 6, 0xFFE0E0E0);
             y += 17;
         } else {
-            drawContext.drawTextWithShadow(client.textRenderer, Text.literal("Max Enlightenment"), PADDING, y, 0xFF55FFAA);
+            drawContext.drawTextWithShadow(client.textRenderer, trialText, PADDING, y, 0xFF55FFAA);
             y += 11;
         }
 

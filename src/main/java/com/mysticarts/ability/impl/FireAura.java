@@ -4,6 +4,7 @@ import com.mysticarts.ability.AbilityRegistry;
 import com.mysticarts.ability.MonkAbility;
 import com.mysticarts.level.MonkAttachments;
 import com.mysticarts.level.MonkLevelManager;
+import com.mysticarts.level.MonkTrial;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -48,6 +49,7 @@ public final class FireAura {
         player.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, FIRE_RES_DURATION_TICKS, 0, true, true, true));
         player.extinguish();
         player.setAttached(MonkAttachments.FIRE_AURA_READY_TICK, now + COOLDOWN_TICKS);
+        MonkLevelManager.advanceTrial(player, MonkTrial.TRIGGER_FIRE_AURA, 1);
         world.playSound(
             null,
             player.getBlockPos(),

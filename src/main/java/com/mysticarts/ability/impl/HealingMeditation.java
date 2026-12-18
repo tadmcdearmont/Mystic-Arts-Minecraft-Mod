@@ -1,5 +1,7 @@
 package com.mysticarts.ability.impl;
 
+import com.mysticarts.level.MonkLevelManager;
+import com.mysticarts.level.MonkTrial;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 
@@ -24,7 +26,10 @@ public final class HealingMeditation {
         }
 
         float healAmount = 0.5f + Math.max(0, level - 16) * 0.25f;
+        float before = player.getHealth();
         player.heal(healAmount);
+        int gained = Math.max(1, Math.round(player.getHealth() - before));
+        MonkLevelManager.advanceTrial(player, MonkTrial.HEAL_MEDITATION, gained);
         player.getServerWorld().spawnParticles(
             ParticleTypes.HAPPY_VILLAGER,
             player.getX(),

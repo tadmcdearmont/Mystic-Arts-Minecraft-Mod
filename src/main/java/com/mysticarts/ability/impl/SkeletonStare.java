@@ -1,5 +1,7 @@
 package com.mysticarts.ability.impl;
 
+import com.mysticarts.level.MonkLevelManager;
+import com.mysticarts.level.MonkTrial;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.AbstractSkeletonEntity;
@@ -41,6 +43,9 @@ public final class SkeletonStare {
             }
             double dot = lookVec.dotProduct(toTarget.normalize());
             if (dot >= MIN_LOOK_DOT && player.canSee(skeleton)) {
+                if (!skeleton.hasStatusEffect(StatusEffects.SLOWNESS)) {
+                    MonkLevelManager.advanceTrial(player, MonkTrial.FREEZE_SKELETONS, 1);
+                }
                 skeleton.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 15, 6, true, false, false));
                 skeleton.setTarget(null);
             }

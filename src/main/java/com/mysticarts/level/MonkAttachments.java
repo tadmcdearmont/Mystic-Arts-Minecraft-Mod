@@ -20,8 +20,8 @@ public final class MonkAttachments {
             .syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly())
     );
 
-    public static final AttachmentType<Integer> MONK_QI = AttachmentRegistry.create(
-        MysticArtsMod.id("monk_qi"),
+    public static final AttachmentType<Integer> MONK_TRIAL_PROGRESS = AttachmentRegistry.create(
+        MysticArtsMod.id("monk_trial_progress"),
         builder -> builder
             .initializer(() -> 0)
             .persistent(Codec.INT)

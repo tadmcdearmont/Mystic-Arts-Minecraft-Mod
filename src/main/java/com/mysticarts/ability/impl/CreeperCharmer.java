@@ -1,5 +1,7 @@
 package com.mysticarts.ability.impl;
 
+import com.mysticarts.level.MonkLevelManager;
+import com.mysticarts.level.MonkTrial;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.CreeperEntity;
@@ -30,6 +32,9 @@ public final class CreeperCharmer {
         );
 
         for (CreeperEntity creeper : creepers) {
+            if (!creeper.hasStatusEffect(StatusEffects.SLOWNESS)) {
+                MonkLevelManager.advanceTrial(player, MonkTrial.CHARM_CREEPERS, 1);
+            }
             creeper.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 20, slownessAmplifier, true, false, false));
             creeper.setFuseSpeed(-1);
         }
