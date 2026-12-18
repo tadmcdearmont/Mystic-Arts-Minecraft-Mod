@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "mystic_arts_mod",
+  "version": "${version}",
+  "name": "Mystic Arts Mod",
+  "description": "A spiritual progression mod for Minecraft. Train in the ways of the mystics and unlock supernatural abilities through meditation and enlightenment.",
+  "authors": [
+    "Mystic Arts"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.mysticarts.MysticArtsMod"
+    ],
+    "client": [
+      "com.mysticarts.MysticArtsClient"
+    ]
+  },
+  "mixins": [
+    "mystic_arts_mod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

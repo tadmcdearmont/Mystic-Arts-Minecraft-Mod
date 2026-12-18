@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.mysticarts.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FluidBlockMixin",
+    "PlayerEntityMixin"
+  ],
+  "client": [
+    "MinecraftClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

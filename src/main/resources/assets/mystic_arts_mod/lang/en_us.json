@@ -1,0 +1,8 @@
+{
+  "key.category.mystic_arts_mod.general": "Mystic Arts",
+  "key.mystic_arts_mod.spirit_blink": "Spirit Blink",
+  "mystic_arts_mod.hud.level": "Monk Lv. %s (%s)",
+  "mystic_arts_mod.hud.xp": "Qi %s/%s",
+  "mystic_arts_mod.level_up": "Enlightenment reached: Level %s - %s!",
+  "mystic_arts_mod.ability_unlocked": "Unlocked ability: %s"
+}
