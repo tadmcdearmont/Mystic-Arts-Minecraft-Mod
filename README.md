@@ -7,7 +7,7 @@ A spiritual progression mod for Minecraft 1.21.1 (Fabric) inspired by the classi
 - Levels 0–20 monk progression (persisted across restarts and death)
 - 20 unique per-level Monk Trials (starting with punching 5 logs bare-handed for Level 1)
 - 10 abilities unlocked at key progression milestones
-- HUD overlay displaying monk rank, active trial progress bar, and Spirit Blink cooldown
+- HUD overlay displaying monk rank, active trial instruction/progress bar (auto-fades after inactivity; press `H` to cycle Auto-Fade / Always On / Hidden), and Spirit Blink cooldown
 - `/mystic status`, `/mystic setlevel <player> <0-20>`, and `/mystic completetrial <player>` commands
 
 ## Abilities

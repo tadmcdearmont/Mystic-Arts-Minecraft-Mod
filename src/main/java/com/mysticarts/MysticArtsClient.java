@@ -16,6 +16,7 @@ import org.lwjgl.glfw.GLFW;
  */
 public class MysticArtsClient implements ClientModInitializer {
     private static KeyBinding spiritBlinkKey;
+    private static KeyBinding toggleHudKey;
 
     @Override
     public void onInitializeClient() {
@@ -26,10 +27,22 @@ public class MysticArtsClient implements ClientModInitializer {
             "key.category.mystic_arts_mod.general"
         ));
 
+        toggleHudKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.mystic_arts_mod.toggle_hud",
+            InputUtil.Type.KEYSYM,
+            GLFW.GLFW_KEY_H,
+            "key.category.mystic_arts_mod.general"
+        ));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (spiritBlinkKey.wasPressed()) {
                 if (client.player != null) {
                     ClientPlayNetworking.send(new SpiritBlinkPayload());
+                }
+            }
+            while (toggleHudKey.wasPressed()) {
+                if (client.player != null) {
+                    MonkLevelHUD.cycleMode(client.player);
                 }
             }
         });

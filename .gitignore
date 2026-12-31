@@ -1,0 +1,16 @@
+# Gradle & Loom
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Fabric Loom runtime / run directory
+run/
+.loom/
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
